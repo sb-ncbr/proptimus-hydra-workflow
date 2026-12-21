@@ -296,9 +296,9 @@ If any of these appears, report a bug on the GitHub issues page with the input f
 
 ### protein.charge_partial_sum_mismatch
 
-Example: `Formal charge 0 differs from the MoleculeKit partial charge sum -1.00` (data: `"residue_name": "RG", "chain_id": "A", "residue_id": 3`)
+Example: `Formal charge 0 differs from the PROPKA partial charge sum -1.00` (data: `"residue_name": "RG", "chain_id": "A", "residue_id": 3`)
 
-**What it means.** For this residue, the formal charge that HYDRA derived from the protonation state chosen by MoleculeKit differs from the rounded sum of MoleculeKit's force-field partial charges.
+**What it means.** For this residue, the formal charge that HYDRA derived from the protonation state chosen by PROPKA differs from the rounded sum of PROPKA's force-field partial charges.
 
 **Why it happens.** The two values come from different descriptions of the residue. In the regression structures it appears on nucleotides: the formal charge in the message does not yet include the phosphate charge, which a separate nucleic-acid phosphate rule assigns afterwards.
 
@@ -336,7 +336,7 @@ Example: `Atom count mismatch between structure and hydride_mask` (data: `"num_o
 
 **Level:** error. Shown in the web app's Warnings list when it concerns one residue.
 
-- `protein.charges_failed` (`Failed to assign formal charges to protein structure`): assigning protonation states and formal charges to the polymer residues (MoleculeKit and pdb2pqr at the chosen pH, including the choice of histidine tautomers) failed. The run fails ([pipeline.failed](#pipelinefailed)). Check the input for unusual residues or geometry, try another pH ([Settings](Settings#ph)), or report a bug on the GitHub issues page with the input file.
+- `protein.charges_failed` (`Failed to assign formal charges to protein structure`): assigning protonation states and formal charges to the polymer residues (PROPKA and pdb2pqr at the chosen pH, including the choice of histidine tautomers) failed. The run fails ([pipeline.failed](#pipelinefailed)). Check the input for unusual residues or geometry, try another pH ([Settings](Settings#ph)), or report a bug on the GitHub issues page with the input file.
 
 ## Ligands
 
@@ -850,11 +850,11 @@ Example: `2 H...H contacts under 1.5 A remain after the hydrogen relax`
 
 Example: `Residue numbers above 9999 are cut to 4 digits in the prepared structure; residues with such numbers keep Hydride's hydrogens`
 
-**What it means.** HYDRA numbers the residues of each chain 1, 2, 3, … internally. A chain has more than 9999 residues (often a chain of waters), and the PDB file used by the MoleculeKit/pdb2pqr step stores only four digits of the residue number.
+**What it means.** HYDRA numbers the residues of each chain 1, 2, 3, … internally. A chain has more than 9999 residues (often a chain of waters), and the PDB file used by the PROPKA/pdb2pqr step stores only four digits of the residue number.
 
 **Why it happens.** A very large chain in the input.
 
-**Effect on the result.** Residues of this chain with internal numbers above 9999 do not get the hydrogen positions of the MoleculeKit/pdb2pqr hydrogen-bond optimisation (OH, SH and water hydrogens); they keep the positions Hydride gave them and are then relaxed like the others. The original residue numbers in the result are not affected.
+**Effect on the result.** Residues of this chain with internal numbers above 9999 do not get the hydrogen positions of the PROPKA/pdb2pqr hydrogen-bond optimisation (OH, SH and water hydrogens); they keep the positions Hydride gave them and are then relaxed like the others. The original residue numbers in the result are not affected.
 
 **What you can do.** Usually nothing. If the hydrogen network of these residues matters, split the chain in the input.
 
@@ -862,7 +862,7 @@ Example: `Residue numbers above 9999 are cut to 4 digits in the prepared structu
 
 Example: `Some waters did not match their reference water; they keep the Hydride hydrogens`
 
-**What it means.** Water hydrogens are normally taken from the MoleculeKit/pdb2pqr run (or, when recomputing an older job without that run's files, from the earlier result). Some waters had no partner in that reference (`unmatched_water_count`), or the partner's oxygen lay more than 0.1 Å away (`distant_water_count`). Up to ten examples of each are listed in the event data.
+**What it means.** Water hydrogens are normally taken from the PROPKA/pdb2pqr run (or, when recomputing an older job without that run's files, from the earlier result). Some waters had no partner in that reference (`unmatched_water_count`), or the partner's oxygen lay more than 0.1 Å away (`distant_water_count`). Up to ten examples of each are listed in the event data.
 
 **Why it happens.** The reference structure differs from the current one for those waters, for example because waters were renumbered, removed or moved between the two.
 
@@ -878,9 +878,9 @@ These codes mean that an internal step of the hydrogen placement raised an error
 
 - `hydrogens.relax_failed` (`Hydrogen relax failed; keeping the unrelaxed hydrogens`): the relaxation of rotatable hydrogens around the optimised hydrogen-bond network failed. The run continues with the hydrogens as placed; if the failure happened before partial charges were computed, the carboxyl/short-contact steps and the water orientation are skipped as well.
 - `hydrogens.step_failed`: the in-plane placement of carboxyl hydrogens (`Carboxyl H placement failed; keeping the relaxed hydrogens`) or the rotation of hydrogens out of short contacts (`Short-contact H rotation failed; keeping the hydrogens`) failed. The hydrogens are reset to their positions before that step and the run continues.
-- `polar_hydrogens.transfer_failed` (`Polar hydrogen transfer from MoleculeKit failed; keeping Hydride coordinates`): the OH and SH hydrogens from the MoleculeKit/pdb2pqr hydrogen-bond optimisation could not be copied. These hydrogens keep Hydride's positions and are relaxed with the others; the run continues.
-- `histidine_optimisation.save_failed` (`Failed to save the optimised systemPrepare result`): the structure from the MoleculeKit/pdb2pqr run with hydrogen-bond optimisation could not be saved. Histidine tautomers are still taken from it; water hydrogens are then taken from the other MoleculeKit run and the OH/SH hydrogen transfer is skipped. The run continues.
-- `water.coordinate_update_failed` (`MoleculeKit water coordinate update failed; keeping Hydride coordinates`): the water hydrogens could not be taken from the reference. Waters keep Hydride's hydrogens, are still oriented afterwards, and the run continues.
+- `polar_hydrogens.transfer_failed` (`Polar hydrogen transfer from PROPKA failed; keeping Hydride coordinates`): the OH and SH hydrogens from the PROPKA/pdb2pqr hydrogen-bond optimisation could not be copied. These hydrogens keep Hydride's positions and are relaxed with the others; the run continues.
+- `histidine_optimisation.save_failed` (`Failed to save the optimised systemPrepare result`): the structure from the PROPKA/pdb2pqr run with hydrogen-bond optimisation could not be saved. Histidine tautomers are still taken from it; water hydrogens are then taken from the other PROPKA run and the OH/SH hydrogen transfer is skipped. The run continues.
+- `water.coordinate_update_failed` (`PROPKA water coordinate update failed; keeping Hydride coordinates`): the water hydrogens could not be taken from the reference. Waters keep Hydride's hydrogens, are still oriented afterwards, and the run continues.
 - `water.orientation_failed` (`Water orientation failed; keeping the water hydrogens`): the orientation of water molecules failed. The water hydrogens are reset to their positions before the step and the run continues.
 
 ## Hydrogen optimisation

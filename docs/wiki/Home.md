@@ -15,7 +15,7 @@ the command line options and the result manifest.
 1. **Reads the input** and keeps one model and one conformer of every residue ([Input](Input)).
 2. **Repairs missing heavy atoms** of residues with PDBFixer, unless you turn it off ([Settings](Settings#pdbfixer-preprocessing)).
 3. **Assigns formal charges**: to ligands from curated tables, the Chemical Component Dictionary (CCD) and
-   Dimorphite-DL; to the protein from PROPKA pKa values through MoleculeKit; then empirical rules adjust groups
+   Dimorphite-DL; to the protein from PROPKA pKa values; then empirical rules adjust groups
    that bind metals or are covalently bound to a hetero residue ([How it works](How-it-works)).
 4. **Adds the hydrogens** with Hydride so that they agree with the charges, and orients the polar hydrogens and
    water to form a good hydrogen-bond network.
