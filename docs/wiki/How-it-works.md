@@ -10,7 +10,7 @@ flowchart TD
     D --> E[Internal residue numbering]
     E --> F[Ligands: formal charges<br>curated table,<br>CCD + Dimorphite-DL]
     F --> G[Ligand hydrogenation<br>Hydride, ligands only]
-    G --> H[Protein: formal charges<br>PROPKA + pdb2pqr via MoleculeKit]
+    G --> H[Protein: formal charges<br>PROPKA + pdb2pqr]
     H --> I[Covalent-anchor rules]
     I --> J[Metal-site rules]
     J --> K[Final hydrogenation<br>Hydride, whole structure,<br>polar H network, water]
@@ -78,13 +78,12 @@ on its atoms.
 
 `assign_formal_charges_to_protein`
 
-The protein's protonation states come from [MoleculeKit](https://github.com/Acellera/moleculekit)'s
-`systemPrepare`, which computes the pKa values of the titratable groups with
-[PROPKA](https://github.com/jensengroup/propka) and assigns the states at the requested pH with
+The protein's protonation states come from `systemPrepare`, which computes the pKa values of the
+titratable groups with [PROPKA](https://github.com/jensengroup/propka) and assigns the states at the requested pH with
 [pdb2pqr](https://github.com/Electrostatics/pdb2pqr). The ligands, with their hydrogens from step 4, are part of
 the system, so they affect the pKa values around them.
 
-HYDRA runs MoleculeKit with its own settings: no debumping (no atoms are moved to resolve clashes), pdb2pqr's
+HYDRA runs PROPKA with its own settings: no debumping (no atoms are moved to resolve clashes), pdb2pqr's
 hydrogen-bond optimisation only for the histidine step below, the termini protonated for the requested pH, and
 the force-field charges kept.
 

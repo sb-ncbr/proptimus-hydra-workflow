@@ -24,7 +24,7 @@ viewer: the label shows its formal charge and its charge source.
 
 | Charge source | Meaning |
 | --- | --- |
-| MoleculeKit | protein residues: PROPKA pKa and pdb2pqr through MoleculeKit ([How it works](How-it-works#5-formal-charges-of-the-protein)) |
+| PROPKA | protein residues: PROPKA pKa and pdb2pqr ([How it works](How-it-works#5-formal-charges-of-the-protein)) |
 | Curated table | a ligand, cofactor or modified residue of the curated ligand table, in its state at the requested pH |
 | CCD | the formal charges of the component in the Chemical Component Dictionary |
 | Dimorphite-DL | the protonation state predicted by Dimorphite-DL at the requested pH |
@@ -81,7 +81,7 @@ With [Keep auxiliary files](Settings#keep-auxiliary-files) on, it also holds ava
 | `hydrogen_optimization/final/MAIN_RESULT_optimized.*` | the result, with hydrogen optimisation only |
 | `analysis/run_log.json` | the run log, including warnings and errors not shown in the app; current events have codes |
 | `analysis/benchmark.json` | the time each step took |
-| `formal_charges/` | the formal charges, the histidine states (`histidine_tautomers.json`), the audits of the metal sites (`metal_sites.json`) and of the covalent links (`covalent_anchors.json`), MoleculeKit's prepared structures |
+| `formal_charges/` | the formal charges, the histidine states (`histidine_tautomers.json`), the audits of the metal sites (`metal_sites.json`) and of the covalent links (`covalent_anchors.json`), PROPKA's prepared structures |
 | `hydride/` | the source structure of the final hydrogenation (`protein_w_hs_on_ligands.cif`) and the files a recompute reads |
 | `input_metadata/` | the data of the input kept for the result (numbering, B-factors, occupancies, records) |
 | `altlocs/`, `fixed_structure/`, `normalized_input/` | intermediate structures: after the conformer choice, after PDBFixer, after the internal renumbering |
